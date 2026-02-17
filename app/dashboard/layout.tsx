@@ -5,6 +5,11 @@ import { ADMIN_MENU_ITEMS, ADMIN_SIDEBAR_CONFIG } from "@/config/menus/menu-admi
 import { KURIKULUM_MENU_ITEMS, KURIKULUM_SIDEBAR_CONFIG } from "@/config/menus/menu-kurikulum";
 import { SARPRAS_MENU_ITEMS, SARPRAS_SIDEBAR_CONFIG } from "@/config/menus/menu-sarpras";
 import { KESISWAAN_MENU_ITEMS, KESISWAAN_SIDEBAR_CONFIG } from "@/config/menus/menu-kesiswaan";
+import { BK_MENU_ITEMS, BK_SIDEBAR_CONFIG } from "@/config/menus/menu-bk";
+import { BENDAHARA_MENU_ITEMS, BENDAHARA_SIDEBAR_CONFIG } from "@/config/menus/menu-bendahara";
+import { KEPSEK_MENU_ITEMS, KEPSEK_SIDEBAR_CONFIG } from "@/config/menus/menu-kepala-sekolah";
+import { OWNER_MENU_ITEMS, OWNER_SIDEBAR_CONFIG } from "@/config/menus/menu-owner";
+import { SUPER_ADMIN_MENU_ITEMS, SUPER_ADMIN_SIDEBAR_CONFIG } from "@/config/menus/menu-super-admin";
 import { DashboardHeader } from "@/components/dashboard/header";
 import { useRouter, usePathname } from "next/navigation";
 
@@ -31,6 +36,11 @@ export default function DashboardLayout({
   const isAdminKurikulum = pathname?.startsWith("/dashboard/admin/kurikulum");
   const isAdminSarpras = pathname?.startsWith("/dashboard/admin/sarpras");
   const isAdminKesiswaan = pathname?.startsWith("/dashboard/admin/kesiswaan");
+  const isAdminBK = pathname?.startsWith("/dashboard/admin/bk");
+  const isBendahara = pathname?.startsWith("/dashboard/admin/bendahara");
+  const isKepalaSekolah = pathname?.startsWith("/dashboard/admin/kepala-sekolah");
+  const isOwner = pathname?.startsWith("/dashboard/owner");
+  const isSuperAdmin = pathname?.startsWith("/dashboard/super-admin");
   
   let menuItems = ADMIN_MENU_ITEMS;
   let sidebarConfig = ADMIN_SIDEBAR_CONFIG;
@@ -44,6 +54,25 @@ export default function DashboardLayout({
   } else if (isAdminKesiswaan) {
     menuItems = KESISWAAN_MENU_ITEMS;
     sidebarConfig = KESISWAAN_SIDEBAR_CONFIG;
+  } else if (isAdminBK) {
+    menuItems = BK_MENU_ITEMS;
+    sidebarConfig = BK_SIDEBAR_CONFIG;
+  } else if (isBendahara) {
+    menuItems = BENDAHARA_MENU_ITEMS;
+    sidebarConfig = BENDAHARA_SIDEBAR_CONFIG;
+  } else if (isKepalaSekolah) {
+    menuItems = KEPSEK_MENU_ITEMS;
+    sidebarConfig = KEPSEK_SIDEBAR_CONFIG;
+  } else if (isOwner) {
+    menuItems = OWNER_MENU_ITEMS;
+    sidebarConfig = OWNER_SIDEBAR_CONFIG;
+  } else if (isSuperAdmin) {
+    menuItems = SUPER_ADMIN_MENU_ITEMS;
+    sidebarConfig = SUPER_ADMIN_SIDEBAR_CONFIG;
+  }
+
+  if (pathname?.startsWith("/dashboard/siswa")) {
+    return <>{children}</>;
   }
 
   return (
