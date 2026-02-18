@@ -119,7 +119,7 @@ const ROLE_GROUPS: { title: string; roles: RoleDef[] }[] = [
         key: "siswa",
         label: "Siswa",
         email: "siswa@skoolar.id",
-        redirect: "/mobile/home",
+        redirect: "/dashboard/siswa",
       },
       {
         key: "orang_tua",
